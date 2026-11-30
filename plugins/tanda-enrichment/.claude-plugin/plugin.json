@@ -1,0 +1,9 @@
+{
+  "name": "tanda-enrichment",
+  "version": "1.0.0",
+  "description": "Enrich a Google Sheet of companies: company research, decision-makers, verified emails, LinkedIn stats and outreach trigger tagging, run by the TANDA enrichment service.",
+  "author": {
+    "name": "TANDA Digital"
+  },
+  "license": "SEE LICENSE IN LICENSE"
+}

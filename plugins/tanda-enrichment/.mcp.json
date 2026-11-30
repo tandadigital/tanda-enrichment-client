@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "tanda-enrichment": {
+      "type": "http",
+      "url": "https://enrich.tanda.digital/mcp"
+    }
+  }
+}

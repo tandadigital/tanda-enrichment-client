@@ -1,0 +1,35 @@
+TANDA Digital Client Plugin License
+
+Copyright (c) 2026 TUDOR MARKETING SERVICES SRL, trading as TANDA Digital ("TANDA Digital").
+All rights reserved.
+
+This repository and everything in it (the "Plugin") are proprietary to TANDA Digital. The Plugin is
+published openly only so that approved clients can install it. Its being publicly visible does not
+grant anyone any rights to it.
+
+1. Permitted use. You may install and use the Plugin only if TANDA Digital has given your organization
+   an active account on the TANDA enrichment service, and only for as long as that account is active,
+   for your organization's own internal business purposes, and in line with your agreement with
+   TANDA Digital.
+
+2. Restrictions. Unless TANDA Digital has agreed otherwise in writing, you may not:
+   a. copy, modify, adapt, translate or create derivative works of the Plugin, other than the copy
+      that Claude installs for your own use;
+   b. redistribute, publish, sell, sublicense, rent or otherwise make the Plugin available to any
+      third party;
+   c. use the Plugin, its instructions or its design to build, train, or offer a competing product
+      or service;
+   d. use the Plugin with any service other than the TANDA enrichment service, or try to access that
+      service without an account TANDA Digital has approved;
+   e. remove or change this notice.
+
+3. Ending. Your right to use the Plugin ends automatically when your account is closed, your
+   agreement with TANDA Digital ends, or you break these terms. You must then uninstall the Plugin.
+
+4. No warranty. The Plugin is provided "as is", without warranty of any kind. To the extent the law
+   allows, TANDA Digital is not liable for any damages arising from its use. This does not limit
+   anything in your agreement with TANDA Digital.
+
+5. Your agreement with TANDA Digital takes precedence over this license where they differ.
+
+Questions or permission requests: contact TANDA Digital.

@@ -1,0 +1,17 @@
+{
+  "name": "tanda-client",
+  "owner": {
+    "name": "TANDA Digital"
+  },
+  "metadata": {
+    "description": "Claude plugins for TANDA Digital clients."
+  },
+  "plugins": [
+    {
+      "name": "tanda-enrichment",
+      "source": "./plugins/tanda-enrichment",
+      "description": "Enrich a Google Sheet: company research, decision-makers, verified emails, LinkedIn stats, trigger tagging.",
+      "version": "1.0.0"
+    }
+  ]
+}
