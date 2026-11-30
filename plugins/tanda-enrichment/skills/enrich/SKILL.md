@@ -14,7 +14,10 @@ tanda-enrichment → Connectors → Connect, and sign in with the email TANDA ad
 ## Before the first job
 The account needs three things, all on https://enrich.tanda.digital/settings:
 1. The sheet shared as **Editor** with the Google address shown there (or one shared Drive folder holding the sheets).
-2. The account's four API keys, saved and tested.
+2. The account's own API keys for the data it uses, saved and tested. Not every key is needed:
+   company research needs none; finding people needs at least one people/email source; finding or
+   verifying emails needs the email verifier key. The plan says when a job needs a key the account
+   doesn't have (`cannotStartYet`); tell the user which one, and that it's added on the settings page.
 3. A Slack channel ID for job messages (optional, but recommended).
 If a plan says `cannotStartYet`, or a sheet can't be opened, tell the user exactly what to do there.
 Never ask the user to paste API keys into the chat: keys go only on the settings page.

@@ -13,7 +13,7 @@ to your account (you get a one-time code by email).
 ## Before the first job
 Open https://enrich.tanda.digital/settings (same sign-in) and:
 1. Share your sheets, or one Google Drive folder that holds them, with the address shown there, as Editor.
-2. Paste your four API keys and click **Test keys**.
+2. Paste the API keys you have (the page says which jobs need which) and click **Test keys**.
 3. Enter your Slack channel ID: job start and finish messages are posted there.
 
 Then ask Claude, e.g. "Find 3 decision-makers with verified emails for the companies in <sheet link>".
