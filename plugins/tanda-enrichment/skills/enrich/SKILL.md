@@ -72,7 +72,11 @@ What to do (turn on what's needed; each adds columns):
   verifier's raw answer). Use this whenever the user wants to verify, validate or check existing emails.
   It can't be combined with any other option: run those as a separate job.
 - **LinkedIn stats**: `linkedinStats`: any of `"connections"`, `"last activity"`, `"profile link"`,
-  in the order wanted (omit for none). Works for people found, or people already in the row.
+  `"about"` (headline + About section) and `"recent posts"` (the last 3 posts: date + text, each cut to
+  ~500 characters), in the order wanted (omit for none). Works for people found, or people already in the
+  row. Each of these costs one LinkedIn lookup per person. About and recent posts can't be combined with
+  Find emails: run the emails job first, then a second job on the same rows with just those stats.
+  Good for personalization: e.g. a first line that refers to a recent post.
 - **Own people columns**: `peopleColumns`: per person (`["First Name","Last Name","Email","Validation Status"]`,
   repeated as P1/P2/P3) or every column with P-prefixes in any order (`["P1 First Name", ..., "P1 Title","P2 Title"]`).
   Use this to match a sheet's existing layout.
