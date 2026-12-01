@@ -111,7 +111,7 @@ Two kinds of cost:
   those providers on the account's own plans. A provider that finds nothing usually charges nothing.
 
 Company research is cheap (a few credits per company). People search and email lookups cost credits
-on the account's own data plans per person. Up to 25 companies run at once, and email lookups are paced
+on the account's own data plans per person. Up to 500 rows run at once (shared with any other running jobs), and email lookups are paced
 by the providers' limits, so a 1,000-row email job takes hours, not minutes. Always test on 5 rows first.
 Report costs as the tools give them; don't invent figures.
 
