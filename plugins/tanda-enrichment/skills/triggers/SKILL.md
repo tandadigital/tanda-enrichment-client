@@ -57,8 +57,8 @@ notes say a tool had no id under its usual name. Report the job's notes to the u
    - each trigger's **method** and **what counts as yes** (`yesMeans`), and ask them to confirm the yes
      rule, especially tool names (plain "HubSpot" may be the marketing tool, not the CRM);
    - the **columns found** (and anything not found);
-   - the **estimated cost** in credits, and the credits left this month (`allowance`). Database credits
-     come from the account's own data plan, not the monthly credits: say so when a run needs many;
+   - the **estimated cost** in platform credits, and the platform credits left this month (`allowance`). Database credits
+     come from the account's own data plan, not the monthly platform credits: say so when a run needs many;
    - the output columns and the priority order for `primary_trigger`;
    - **saved answers**: when the plan says answers from the last 7 days will be reused, tell the user
      those rows cost nothing but show the earlier result, and that they can ask for a fresh check
@@ -67,8 +67,8 @@ notes say a tool had no id under its usual name. Report the job's notes to the u
 3. **Test on 5 rows** unless the user explicitly says otherwise, then `start_trigger_tagging`.
 4. **`get_enrichment_status`**: while it runs, `progress` says which trigger it's on and how far (rows are
    only written at the end). When done, report `triggerResults` (Yes/No/Unknown/Error per trigger and segment
-   sizes by primary trigger), the credits the job used (`cost`) and any issues. Never call it a success when the
-   status is `done_with_errors` or `failed`. If the month's credits ran out, `error` says so; answers
+   sizes by primary trigger), the platform credits the job used (`cost`) and any issues. Never call it a success when the
+   status is `done_with_errors` or `failed`. If the month's platform credits ran out, `error` says so; answers
    found until then are written.
 5. After the user has checked the test rows, run the rest: same job, `maxRows: 0`, `rows` set to the
    remaining rows (e.g. `"7-5000"`). Answers bought in the last 7 days are reused (their evidence ends with

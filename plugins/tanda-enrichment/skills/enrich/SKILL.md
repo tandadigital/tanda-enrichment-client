@@ -1,6 +1,6 @@
 ---
 name: enrich
-description: Enrich a Google Sheet of companies or people with the TANDA enrichment service - company research (website, LinkedIn, description, any custom question), finding decision-makers, verified work emails, and LinkedIn connections / last activity. Use when the user asks to enrich, research, find people/contacts/decision-makers/emails, verify emails, or get LinkedIn stats for rows in a Google Sheet, or asks about the status, cost, credits or results of an enrichment job.
+description: Enrich a Google Sheet of companies or people with the TANDA enrichment service - company research (website, LinkedIn, description, any custom question), finding decision-makers, verified work emails, and LinkedIn connections / last activity. Use when the user asks to enrich, research, find people/contacts/decision-makers/emails, verify emails, or get LinkedIn stats for rows in a Google Sheet, or asks about the status, cost, platform credits or results of an enrichment job.
 ---
 
 # TANDA enrichment
@@ -27,7 +27,7 @@ Never ask the user to paste API keys into the chat: keys go only on the settings
    usually the sheet link, the tab and the first empty column. Don't ask about things with defaults.
 2. **`plan_enrichment`** (free, writes nothing). Show the user, in plain words:
    which rows, which output columns (names + letters), which input columns were found, a short version
-   of the instructions the AI will get, and the credits left this month (`allowance`). If it stopped, explain the
+   of the instructions the AI will get, and the platform credits left this month (`allowance`). If it stopped, explain the
    message and how to fix it. Report only what the plan says. In particular: quote its "Existing data in
    the output cells" line (never claim nothing will be overwritten: only cells under existing headers can
    be checked), describe costs from its "Paid calls" line, and say extra columns go to the AI only when
@@ -35,9 +35,9 @@ Never ask the user to paste API keys into the chat: keys go only on the settings
 3. **Test on 5 rows first** (`maxRows: 5`) unless the user explicitly says otherwise. Ask them to
    confirm, then `start_enrichment`.
 4. **Check progress** with `get_enrichment_status`. Report honestly: rows ok, rows with errors,
-   failed rows, what was written, and the credits the job used (`cost`). Never call a job a success if the
+   failed rows, what was written, and the platform credits the job used (`cost`). Never call a job a success if the
    status is `done_with_errors` or `failed`: say what went wrong (the `issues` field). A job stopped
-   because the month's credits ran out shows that in `error`; finished rows are in the sheet.
+   because the month's platform credits ran out shows that in `error`; finished rows are in the sheet.
 5. After a good test, ask the user to check the 5 rows in the sheet, then run the rest with the same
    job and `maxRows: 0` (or a bigger number) and `rows` set to the remaining rows if needed.
 
@@ -74,7 +74,7 @@ What to do (turn on what's needed; each adds columns):
 - **LinkedIn stats**: `linkedinStats`: any of `"connections"`, `"last activity"`, `"profile link"`,
   `"about"` (headline + About section) and `"recent posts"` (the last 3 posts: date + text, each cut to
   ~500 characters), in the order wanted (omit for none). Works for people found, or people already in the
-  row. Connections, last activity, about and recent posts each cost one LinkedIn lookup (2 credits) per person. About and recent posts can't be combined with
+  row. Connections, last activity, about and recent posts each cost one LinkedIn lookup (2 platform credits) per person. About and recent posts can't be combined with
   Find emails: run the emails job first, then a second job on the same rows with just those stats.
   Good for personalization: e.g. a first line that refers to a recent post.
 - **Own people columns**: `peopleColumns`: per person (`["First Name","Last Name","Email","Validation Status"]`,
@@ -100,17 +100,17 @@ Only valid emails go into the sheet: status `valid` or `valid_catch_all`.
   "verifyEmailColumns": "Email" }
 ```
 
-## Costs and the monthly credits
+## Costs and the monthly platform credits
 Two kinds of cost:
-- **Monthly credits** cover AI research, web search, page reading and LinkedIn lookups. Each LinkedIn
-  lookup uses 2 credits; AI research, web search and page reading use credits by how much work they take
-  (usually a few per company). `get_allowance` shows the credits used and left and when they reset; plans
+- **Monthly platform credits** cover AI research, web search, page reading and LinkedIn lookups. Each LinkedIn
+  lookup uses 2 platform credits; AI research, web search and page reading use platform credits by how much work they take
+  (usually a few per company). `get_allowance` shows the platform credits used and left and when they reset; plans
   and job statuses show them too. When they run out, running jobs stop cleanly (finished rows stay in the
-  sheet) and new jobs wait for the next period. Always talk about these costs in credits.
+  sheet) and new jobs wait for the next period. Always call these "platform credits", never just "credits": the providers on their own accounts have credits too.
 - **The account's own data accounts** (people search, email finding, email verification) are billed by
   those providers on the account's own plans. A provider that finds nothing usually charges nothing.
 
-Company research is cheap (a few credits per company). People search and email lookups cost credits
+Company research is cheap (a few platform credits per company). People search and email lookups cost credits
 on the account's own data plans per person. Up to 2,000 rows run at once (shared with any other running jobs), and email lookups are paced
 by the providers' limits, so a 1,000-row email job takes hours, not minutes. Always test on 5 rows first.
 Report costs as the tools give them; don't invent figures.
