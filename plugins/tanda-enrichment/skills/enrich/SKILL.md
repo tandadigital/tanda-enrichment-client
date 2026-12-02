@@ -112,7 +112,10 @@ Two kinds of cost:
 
 Company research is cheap (a few platform credits per company). People search and email lookups cost credits
 on the account's own data plans per person. Up to 2,000 rows run at once (shared with any other running jobs), and email lookups are paced
-by the providers' limits, so a 1,000-row email job takes hours, not minutes. Always test on 5 rows first.
+by the providers' limits, so a 1,000-row email job takes hours, not minutes. Always test on 5 rows first: the full run then reuses
+what the test paid for. Lookups paid for in the last 7 days (people searches, emails, verifications, LinkedIn stats,
+web searches) are reused at no charge: no platform credits and nothing on the account's own plans. AI research
+always runs again. Set `fresh: true` only when the user wants current data and accepts paying again.
 Report costs as the tools give them; don't invent figures.
 
 ## Don'ts
