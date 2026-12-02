@@ -74,7 +74,7 @@ What to do (turn on what's needed; each adds columns):
 - **LinkedIn stats**: `linkedinStats`: any of `"connections"`, `"last activity"`, `"profile link"`,
   `"about"` (headline + About section) and `"recent posts"` (the last 3 posts: date + text, each cut to
   ~500 characters), in the order wanted (omit for none). Works for people found, or people already in the
-  row. Connections, last activity, about and recent posts each cost one LinkedIn lookup (2 platform credits) per person. About and recent posts can't be combined with
+  row. Connections, last activity, about and recent posts each cost one LinkedIn lookup (1 platform credit) per person. About and recent posts can't be combined with
   Find emails: run the emails job first, then a second job on the same rows with just those stats.
   Good for personalization: e.g. a first line that refers to a recent post.
 - **Own people columns**: `peopleColumns`: per person (`["First Name","Last Name","Email","Validation Status"]`,
@@ -103,7 +103,7 @@ Only valid emails go into the sheet: status `valid` or `valid_catch_all`.
 ## Costs and the monthly platform credits
 Two kinds of cost:
 - **Monthly platform credits** cover AI research, web search, page reading and LinkedIn lookups. Each LinkedIn
-  lookup uses 2 platform credits; AI research, web search and page reading use platform credits by how much work they take
+  lookup uses 1 platform credit; AI research, web search and page reading use platform credits by how much work they take
   (usually a few per company). `get_allowance` shows the platform credits used and left and when they reset; plans
   and job statuses show them too. When they run out, running jobs stop cleanly (finished rows stay in the
   sheet) and new jobs wait for the next period. Always call these "platform credits", never just "credits": the providers on their own accounts have credits too.
